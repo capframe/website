@@ -29,20 +29,23 @@ export function NextStep({
   slug,
   score,
   findingsCount,
+  limited = false,
 }: {
   slug: string;
   score: number;
   findingsCount: number;
+  limited?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
-  const clean = findingsCount === 0;
+  // A limited row is never "clean": the scan couldn't see enough to say so.
+  const clean = findingsCount === 0 && !limited;
 
   // Kept flat and primitive — Vercel Analytics only accepts string/number/boolean.
   const props = {
     slug,
     score,
     findings: findingsCount,
-    variant: clean ? "clean" : "findings",
+    variant: limited ? "limited" : clean ? "clean" : "findings",
   };
 
   async function copyInstall() {
@@ -60,10 +63,17 @@ export function NextStep({
   return (
     <div className="mt-10 rounded-md border border-[var(--color-accent)]/25 bg-[var(--color-accent)]/[0.03] p-6">
       <p className="mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-accent)] mb-3">
-        {clean ? "Go deeper" : "Reproduce this"}
+        {limited ? "Scan the real surface" : clean ? "Go deeper" : "Reproduce this"}
       </p>
       <p className="text-[0.95rem] text-[var(--color-fg-2)] leading-[1.7]">
-        {clean ? (
+        {limited ? (
+          <>
+            This public scan could only read the package README, which exposes
+            no parameter schemas, so most rules had nothing to check and no
+            grade is given. That isn&apos;t a clean result. Run it against your
+            own config to scan the tools your server actually serves:
+          </>
+        ) : clean ? (
           <>
             Nothing here needs fixing — this surface is clean against R1–R7. The
             limit is what the rules can see: a public scan reads the tool

@@ -12,6 +12,7 @@ import sampleData from "@/lib/leaderboard/sample.json";
 import {
   FindingsCell,
   FindingsList,
+  isLimited,
   isThinSurface,
   ScoreBadge,
   formatDate,
@@ -53,7 +54,8 @@ export function FilterableTable({ rows = _board.rows }: { rows?: Row[] }) {
     const q = query.trim().toLowerCase();
     const filtered = rows.filter((r) => {
       if (!sources.has(r.source)) return false;
-      if (!tiers.has(scoreTier(r.score, 100))) return false;
+      // Limited rows have no grade, so the tier filter doesn't apply to them.
+      if (!isLimited(r) && !tiers.has(scoreTier(r.score, 100))) return false;
       if (casts.size > 0) {
         const hit = (r.findings ?? []).some((f) =>
           (f.cast_category ?? []).some((c) => casts.has(c)),
@@ -84,6 +86,10 @@ export function FilterableTable({ rows = _board.rows }: { rows?: Row[] }) {
       // to the bottom of a score sort — a 1-tool false-clean should never rank
       // at the top next to genuinely-scanned servers, in either direction.
       if (sortKey === "score") {
+        // Limited (ungraded) rows go below everything, then thin ones.
+        const al = isLimited(a);
+        const bl = isLimited(b);
+        if (al !== bl) return al ? 1 : -1;
         const at = isThinSurface(a);
         const bt = isThinSurface(b);
         if (at !== bt) return at ? 1 : -1;
@@ -311,6 +317,7 @@ function ServerRow({ row, index }: { row: Row; index: number }) {
             score={row.score}
             max={100}
             insufficientSurface={isThinSurface(row)}
+            limited={isLimited(row)}
           />
         </span>
         <span className="text-right">
@@ -344,6 +351,7 @@ function ServerRow({ row, index }: { row: Row; index: number }) {
             score={row.score}
             max={100}
             insufficientSurface={isThinSurface(row)}
+            limited={isLimited(row)}
           />
         </span>
         <span className="text-right">

@@ -162,15 +162,35 @@ export function isThinSurface(row: { tool_count?: number }): boolean {
   return row.tool_count !== undefined && row.tool_count < MIN_MEANINGFUL_TOOLS;
 }
 
+/** README-only scan that saw no schemas and found nothing: not a grade.
+ *  Set by the leaderboard builder; see `Row.limited`. */
+export function isLimited(row: { limited?: boolean }): boolean {
+  return row.limited === true;
+}
+
 export function ScoreBadge({
   score,
   max,
   insufficientSurface,
+  limited,
 }: {
   score: number;
   max: number;
   insufficientSurface?: boolean;
+  limited?: boolean;
 }) {
+  // Limited: the scan read only the package README and saw no parameter
+  // schemas, so "no findings" is not evidence of safety. Show no number.
+  if (limited) {
+    return (
+      <span
+        title="Limited scan: only the package README was read and it exposes no parameter schemas, so most rules could not run. Not a grade."
+        className="mono text-[11px] uppercase tracking-[0.08em] inline-flex items-baseline px-2 py-1 rounded border border-dashed text-[var(--color-fg-3)] border-[var(--color-line)]"
+      >
+        limited
+      </span>
+    );
+  }
   // Thin surface: don't dress a false-clean up as a tier-A pass. A muted,
   // dashed "thin" badge signals "not enough scanned to trust this score".
   if (insufficientSurface) {
