@@ -8,6 +8,7 @@ import {
   FindingsList,
   Footer,
   Header,
+  isLimited,
   isThinSurface,
   ScoreBadge,
   StatusBar,
@@ -48,8 +49,9 @@ export async function generateMetadata({
     row.counts.medium +
     row.counts.low +
     row.counts.info;
-  const description =
-    findingsCount === 0
+  const description = isLimited(row)
+    ? `MCP security report for ${name} (${row.handle}). Limited scan: only the package README was read and it exposes no parameter schemas, so no grade is given.`
+    : findingsCount === 0
       ? `MCP security report for ${name} (${row.handle}). Score ${row.score}/100 (${tier}) — clean surface against the capframe rule engine.`
       : `MCP security report for ${name} (${row.handle}). Score ${row.score}/100 (${tier}) — ${findingsCount} finding${findingsCount === 1 ? "" : "s"} (${row.counts.critical}C / ${row.counts.high}H / ${row.counts.medium}M / ${row.counts.low}L). Source: ${row.source}.`;
   return {
@@ -57,7 +59,9 @@ export async function generateMetadata({
     description,
     alternates: { canonical: `/leaderboard/${slug}` },
     openGraph: {
-      title: `${name} · ${row.score}/100 · capframe leaderboard`,
+      title: isLimited(row)
+        ? `${name} · limited scan · capframe leaderboard`
+        : `${name} · ${row.score}/100 · capframe leaderboard`,
       description,
       type: "article",
     },
@@ -141,6 +145,7 @@ export default async function ServerDetailPage({
                 score={row.score}
                 max={100}
                 insufficientSurface={isThinSurface(row)}
+                limited={isLimited(row)}
               />
             </Stat>
             <Stat label="Findings">
@@ -257,6 +262,7 @@ export default async function ServerDetailPage({
             slug={slug}
             score={row.score}
             findingsCount={findingsCount}
+            limited={isLimited(row)}
           />
 
           {/* How this was scored */}
