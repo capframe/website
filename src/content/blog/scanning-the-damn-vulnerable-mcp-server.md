@@ -30,7 +30,7 @@ The inventory is committed at
 [`examples/dvmcp.inventory.json`](https://github.com/euanmcrosson-dotcom/mcp-recon/blob/master/examples/dvmcp.inventory.json),
 so everything below reproduces with:
 
-    capframe find examples/dvmcp.inventory.json --out findings.json --pretty
+    capframe find examples/dvmcp.inventory.json --out findings.json --format pretty
 
 ## First run: correct, and yet clearly wrong
 
