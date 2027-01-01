@@ -383,10 +383,9 @@ function Modules() {
       tag: "03.1",
       name: "Find",
       role: "Discovery",
-      desc: "Walks every MCP server, every tool endpoint, every parameter your agent can reach. Detects unconstrained inputs, indirect-injection sinks, missing schemas, and silently-widening surfaces between dependency updates. Emits a findings.v1 JSON document aligned to OWASP LLM Top 10 and MITRE ATLAS — the same file Bind consumes to scope tokens and Guard consumes to synthesize policy.",
+      desc: "Walks every MCP server, every tool endpoint, every parameter your agent can reach. Detects unconstrained inputs, indirect-injection sinks and missing schemas. Emits a findings.v1 JSON document aligned to OWASP LLM Top 10 and MITRE ATLAS — the same file Bind consumes to scope tokens and Guard consumes to synthesize policy.",
       bullets: [
         "Static + behavioural scan of every MCP server in your config",
-        "Diffs surfaces between scans — flags newly introduced tools",
         "Schema-aware: catches missing parameter constraints, not just missing types",
         "Cross-tool findings.v1 wire format (JSON Schema Draft 2020-12)",
       ],
@@ -394,7 +393,6 @@ function Modules() {
 ✓ mapped 14 tools across 2 mcp servers
 ⚠ 3 tools accept input without constraints (LLM01)
 ⚠ 1 tool has indirect-injection surface (LLM01, ATLAS T0051)
-✓ surface diff: +2 tools vs last scan
 → ./capframe.findings.json`,
     },
     {
