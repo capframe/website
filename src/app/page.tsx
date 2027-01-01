@@ -390,7 +390,7 @@ function Modules() {
         "Schema-aware: catches missing parameter constraints, not just missing types",
         "Cross-tool findings.v1 wire format (JSON Schema Draft 2020-12)",
       ],
-      code: `$ capframe find ./mcp-server.toml
+      code: `$ capframe find ./claude_desktop_config.json
 ✓ mapped 14 tools across 2 mcp servers
 ⚠ 3 tools accept input without constraints (LLM01)
 ⚠ 1 tool has indirect-injection surface (LLM01, ATLAS T0051)
@@ -829,7 +829,7 @@ function Demo() {
           </span>
         </div>
         <pre className="mono text-[12.5px] sm:text-[13px] leading-[1.75] p-5 sm:p-8 text-fg overflow-x-auto">
-{`$ capframe find ./my-mcp-server.toml
+{`$ capframe find ./claude_desktop_config.json
 `}<span className="text-[var(--color-accent)]">✓</span>{` mapped 14 tools across 2 MCP servers
 `}<span className="text-[var(--color-amber)]">⚠</span>{` 3 tools accept input without constraints `}<span className="text-[var(--color-fg-3)]">(LLM01)</span>{`
 `}<span className="text-[var(--color-amber)]">⚠</span>{` 1 tool has indirect-injection surface `}<span className="text-[var(--color-fg-3)]">(LLM01, ATLAS T0051)</span>{`
