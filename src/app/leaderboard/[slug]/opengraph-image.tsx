@@ -26,8 +26,10 @@ export default async function ServerOg({
   }
   const name = row.name ?? row.handle.split(/[/:]/).pop() ?? row.handle;
   const tier = scoreTier(row.score, 100);
-  const tierColor =
-    tier === "A"
+  // A limited scan has no grade: neutral grey, no tier letter.
+  const tierColor = row.limited
+    ? "#8a93a6"
+    : tier === "A"
       ? "#00f5a0"
       : tier === "B"
         ? "#22d3ee"
@@ -178,7 +180,7 @@ export default async function ServerOg({
                 color: tierColor,
               }}
             >
-              {tier}
+              {row.limited ? "LIMITED SCAN" : tier}
             </div>
             <div
               style={{
@@ -191,7 +193,7 @@ export default async function ServerOg({
                 marginTop: 4,
               }}
             >
-              {String(row.score)}
+              {row.limited ? "—" : String(row.score)}
             </div>
             <div
               style={{

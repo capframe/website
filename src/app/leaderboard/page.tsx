@@ -87,8 +87,12 @@ export default async function LeaderboardPage() {
               <span className="text-[var(--color-fg)]">live HTTP endpoints</span>{" "}
               are graded against every rule (R1–R7); servers reached via{" "}
               <span className="text-[var(--color-fg)]">static manifest</span>{" "}
-              are graded against the name/description rules (R3, R5, R6, R7)
-              with parameter-schema rules deferred until a sandbox producer ships.
+              are graded against the name/description rules only. When a static
+              scan finds nothing and the README exposes no parameter schemas, the
+              server is tagged{" "}
+              <span className="mono text-[var(--color-fg-3)]">limited</span>:
+              the input rules had nothing to check, so it gets no grade and sorts
+              below every graded server.
             </p>
             <p className="mt-3">
               A server tagged{" "}

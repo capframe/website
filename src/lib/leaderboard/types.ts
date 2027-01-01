@@ -71,6 +71,10 @@ export interface Row {
    *  older leaderboards (before this field was added) don't carry
    *  it; the page falls back to summary-only rendering for those. */
   findings?: Finding[];
+  /** README-only (registry) scan with no findings and no parameter schemas:
+   *  the input rules never ran, so the score carries no signal. Show
+   *  "limited scan", not a grade. Absent on boards built before the field. */
+  limited?: boolean;
 }
 
 export interface Leaderboard {

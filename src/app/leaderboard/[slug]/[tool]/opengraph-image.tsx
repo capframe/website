@@ -194,10 +194,12 @@ export default async function ToolOg({
               color: "#a3aab9",
             }}
           >
-            {`${serverName}  ·  score `}
-            <span style={{ color: tierColor, marginLeft: 6 }}>
-              {String(card.row.score)}
-            </span>
+            {card.row.limited ? `${serverName}  ·  limited scan` : `${serverName}  ·  score `}
+            {card.row.limited ? null : (
+              <span style={{ color: tierColor, marginLeft: 6 }}>
+                {String(card.row.score)}
+              </span>
+            )}
           </div>
         </div>
 

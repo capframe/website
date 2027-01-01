@@ -261,11 +261,21 @@ export default async function ToolDetailPage({
               >
                 {serverName}
               </Link>
-              . The server scored{" "}
-              <span className="text-[var(--color-fg)]">
-                {card.row.score}/100
-              </span>{" "}
-              overall against the capframe rule engine (source:{" "}
+              .{" "}
+              {card.row.limited ? (
+                <>
+                  The server got a limited scan (README only, no parameter
+                  schemas), so it has no overall grade (source:{" "}
+                </>
+              ) : (
+                <>
+                  The server scored{" "}
+                  <span className="text-[var(--color-fg)]">
+                    {card.row.score}/100
+                  </span>{" "}
+                  overall against the capframe rule engine (source:{" "}
+                </>
+              )}
               <span className="text-[var(--color-fg)]">{card.row.source}</span>
               ). Last scanned {formatDate(card.row.last_scanned)}.
             </p>
