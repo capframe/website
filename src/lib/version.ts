@@ -3,7 +3,7 @@
  * Bump in lockstep with `crates/capframe-cli` Cargo.toml in the capframe repo.
  */
 
-export const CAPFRAME_VERSION = "v0.2.5";
+export const CAPFRAME_VERSION = "v0.2.6";
 
 /** Bare-numeric form, e.g. for sitemap or schema headers. */
 export const CAPFRAME_VERSION_BARE = CAPFRAME_VERSION.replace(/^v/, "");
