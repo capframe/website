@@ -61,7 +61,9 @@ export default async function LeaderboardPage() {
           <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mono text-[11px] uppercase tracking-[0.16em] text-[var(--color-fg-3)]">
             <Stat label="Servers scanned" value={String(board.total_scanned)} />
             <Stat label="Generated" value={generatedDate} />
-            <Stat label="Scanner" value={`mcp-recon ${CAPFRAME_VERSION}`} />
+            {/* The daily pipeline builds mcp-recon from its master branch, not a
+              release tag, and CAPFRAME_VERSION is a different product's version. */}
+            <Stat label="Scanner" value="mcp-recon · master" />
             <Stat label="Schema" value="findings.v2" />
           </div>
 
