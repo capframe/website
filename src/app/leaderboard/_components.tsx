@@ -252,10 +252,10 @@ export function FindingsCell({
     // calling that "clean" would undercut the badge next to it.
     return (
       <span
-        className="mono text-[11px] text-[var(--color-fg-3)]"
+        className="mono text-[11px] whitespace-nowrap text-[var(--color-fg-3)]"
         title={limited ? "README-only scan: no parameter schemas were visible, so most rules could not run." : undefined}
       >
-        {limited ? "— none visible —" : "— clean —"}
+        {limited ? "— not seen —" : "— clean —"}
       </span>
     );
   }
