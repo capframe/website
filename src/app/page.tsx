@@ -186,7 +186,7 @@ function HeroTerminal() {
       <pre className="mono text-[12.5px] sm:text-[13px] leading-[1.7] p-5 sm:p-7 text-fg overflow-x-auto">
 {`$ capframe install
 `}<span className={dim}>{`→`}</span>{` mcp-recon
-  `}<span className={ok}>{`✓`}</span>{` `}<span className={accent3}>{`mcp-recon v0.0.16`}</span>{`  `}<span className={dim}>{`sha256 ok · 1.90 MB`}</span>{`
+  `}<span className={ok}>{`✓`}</span>{` `}<span className={accent3}>{`mcp-recon v0.0.16`}</span>{`  `}<span className={dim}>{`sha256 ok · 1.9 MB`}</span>{`
 `}<span className={dim}>{`→`}</span>{` capnagent
   `}<span className={ok}>{`✓`}</span>{` `}<span className={accent3}>{`capnagent v0.9.0`}</span>{`   `}<span className={dim}>{`sha256 ok · 0.6 MB`}</span>{`
 `}<span className={dim}>{`→`}</span>{` mcp-guard
