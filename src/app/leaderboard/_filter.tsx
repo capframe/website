@@ -324,7 +324,7 @@ function ServerRow({ row, index }: { row: Row; index: number }) {
           <ToolsCell count={row.tool_count} />
         </span>
         <span className="text-right">
-          <FindingsCell counts={row.counts} />
+          <FindingsCell counts={row.counts} limited={isLimited(row)} />
         </span>
         <span className="text-right hidden md:inline mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-fg-3)]">
           {row.source}
@@ -358,7 +358,7 @@ function ServerRow({ row, index }: { row: Row; index: number }) {
           <ToolsCell count={row.tool_count} />
         </span>
         <span className="text-right">
-          <FindingsCell counts={row.counts} />
+          <FindingsCell counts={row.counts} limited={isLimited(row)} />
         </span>
         <span className="text-right hidden md:inline mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-fg-3)]">
           {row.source}

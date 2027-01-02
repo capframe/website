@@ -150,7 +150,11 @@ export default async function ServerDetailPage({
             </Stat>
             <Stat label="Findings">
               <span className="mono text-[14px] tabular-nums">
-                {findingsCount === 0 ? "— clean —" : findingsCount}
+                {findingsCount === 0
+                  ? isLimited(row)
+                    ? "— none visible —"
+                    : "— clean —"
+                  : findingsCount}
               </span>
             </Stat>
             <Stat label="Tools">

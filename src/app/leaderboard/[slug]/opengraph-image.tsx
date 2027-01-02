@@ -227,10 +227,10 @@ export default async function ServerOg({
                 fontSize: 22,
                 letterSpacing: 3,
                 textTransform: "uppercase",
-                color: "#00f5a0",
+                color: row.limited ? "#8a93a6" : "#00f5a0",
               }}
             >
-              — clean — no findings
+              {row.limited ? "limited scan — no schemas visible" : "— clean — no findings"}
             </div>
           ) : (
             <div

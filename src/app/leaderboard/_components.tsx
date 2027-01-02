@@ -238,13 +238,24 @@ export function SeverityChip({ severity }: { severity: Severity }) {
   );
 }
 
-export function FindingsCell({ counts }: { counts: SeverityCounts }) {
+export function FindingsCell({
+  counts,
+  limited = false,
+}: {
+  counts: SeverityCounts;
+  limited?: boolean;
+}) {
   const total =
     counts.critical + counts.high + counts.medium + counts.low + counts.info;
   if (total === 0) {
+    // A limited scan found nothing because it couldn't see the schemas;
+    // calling that "clean" would undercut the badge next to it.
     return (
-      <span className="mono text-[11px] text-[var(--color-fg-3)]">
-        — clean —
+      <span
+        className="mono text-[11px] text-[var(--color-fg-3)]"
+        title={limited ? "README-only scan: no parameter schemas were visible, so most rules could not run." : undefined}
+      >
+        {limited ? "— none visible —" : "— clean —"}
       </span>
     );
   }
